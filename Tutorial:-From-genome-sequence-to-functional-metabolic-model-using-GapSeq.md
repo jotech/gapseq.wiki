@@ -10,7 +10,7 @@
 `transporter.sh myb71.fna`
 
 ### 3. Construct a draft metabolic network
-`Rscript ../src/generate_GSdraft.R -r myb71-all-blast.tbl -t "myb71-all-Reactions.lst,myb71-Transporter.lst" -c myb71.fna -b 200`
+`Rscript src/generate_GSdraft.R -r myb71-all-blast.tbl -t myb71-Transporter.lst -c myb71.fna -b 200`
 
 Note: The command will automatically predict the Gram-staining of the organisms. Therefore, the external programs usearch (v.11), bedtools (v2.26.0), and barrnap (version 0.9) are required. If you already know the Gram staining use the flag `-g pos|neg`.
 
