@@ -5,7 +5,7 @@
 
 ### From genome to model with one command
 **Usage**
-./gapseq_quickstart.sh [genome-fasta] [media-table]
+`./gapseq_quickstart.sh [genome-fasta] [media-table]`
 
 **Example**
-./gapseq_quickstart.sh myb71.fna dat/media/TSBmed.csv
+`./gapseq_quickstart.sh myb71.fna dat/media/TSBmed.csv`
