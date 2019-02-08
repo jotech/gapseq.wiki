@@ -6,4 +6,4 @@ Parameters `l`, `u` and `a` are passed to the script for draft model reconstruct
 * `a` - Exponent coefficient for the curve shape between `l` and `u` (see graph).
 
 The parameter `b` is passed to the gapfilling script (gf.suite.R).
-* `b` - This parameter denotes the bitscore threshold above which reactions are considered as core candidate reactions for gapfilling. Those reactions are considered for the gapfilling steps 1 (enabling growth), 2/2b (Biomass component biosynthesis gapfilling), 3 (alternative engergy sources gapgilling), and 4 (potential metabolic (by)-products). 
+* `b` - This parameter denotes the bitscore threshold above (>=) which reactions are considered as core candidate reactions for gapfilling. Those reactions are considered for the gapfilling steps 1 (enabling growth), 2/2b (Biomass component biosynthesis gapfilling), 3 (alternative engergy sources gapgilling), and 4 (potential metabolic (by)-products). Reactions with bitscores below `b` (<) are only considered for the initial gapfilling step 1 (enable growth).
