@@ -3,7 +3,7 @@ _This gapseq wiki is currently in development. However, here are already a few p
 ***
 
 * **Tutorials**:
-  * Predicting cross-feeding between intestinal bacteria using gapseq models
+  * [Predicting cross-feeding between intestinal bacteria using gapseq models](../Cross-feeding-of-two-gastrointestinal-bacteria)
   * Metabolism of lactic acid bacteria in yogurt production (coming soon)
 
 * **Installation / Troubleshooting**
