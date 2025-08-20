@@ -1,4 +1,4 @@
-<mark>Important: The following code blocks are not a documentation and mainly meant for gapseq developers.</mark>
+<mark>Important: The following code blocks are not a documentation and are mainly meant for gapseq developers.</mark>
 
 ## Creating an update of the reference sequence database for Zenodo
 
