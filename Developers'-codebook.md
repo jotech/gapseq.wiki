@@ -1,0 +1,56 @@
+<mark>Important: The following code blocks are not a documentation and mainly meant for gapseq developers.</mark>
+
+## Creating an update of the reference sequence database for Zenodo
+
+First, delete all "old" data:
+
+```sh
+rm dat/seq/Bacteria/rev/*.fasta
+rm dat/seq/Bacteria/unrev/*.fasta
+rm dat/seq/Bacteria/rxn/*.fasta
+rm dat/seq/Archaea/rev/*.fasta
+rm dat/seq/Archaea/unrev/*.fasta
+rm dat/seq/Archaea/rxn/*.fasta
+```
+
+Second, run gapseq find to re-download everything:
+
+```sh
+# the genome is irrelevant as no blasting is performed ('-x')
+gapseq find -p all -t Bacteria -n -x toy/ecoli.faa.gz > bac_update.log 2>&1
+gapseq find -p all -t Archaea -n -x toy/ecoli.faa.gz > ar_update.log 2>&1
+```
+
+<mark>Note:</mark> This sends thousands of queries to uniprot. Some queries fail (mostly timeouts). To fix this, rerun the 'gapseq find' commands from above until no errors are left in the log files.
+
+Third, create all `sequence.tar.gz` archives (rev/unrev/rxn)
+
+```sh
+cd dat/seq/Bacteria/rev/ && tar -czvf sequences.tar.gz ./*.fasta && cd ../../../../
+cd dat/seq/Bacteria/unrev/ && tar -czvf sequences.tar.gz ./*.fasta && cd ../../../../
+cd dat/seq/Bacteria/rxn/ && tar -czvf sequences.tar.gz ./*.fasta && cd ../../../../
+cd dat/seq/Archaea/rev/ && tar -czvf sequences.tar.gz ./*.fasta && cd ../../../../
+cd dat/seq/Archaea/unrev/ && tar -czvf sequences.tar.gz ./*.fasta && cd ../../../../
+cd dat/seq/Archaea/rxn/ && tar -czvf sequences.tar.gz ./*.fasta && cd ../../../../
+```
+
+(4) Create a MD5 checksum table for all tar.gz archives
+
+```sh
+cd dat/seq/
+find -mindepth 2 -type f -name "*.tar.gz" -exec md5sum {} \; > md5sums.txt
+```
+(5) create taxon-specific final archive for Zenodo upload
+```sh
+# create taxon-specific final archive for Zenodo upload
+tar -czvf Bacteria.tar.gz Bacteria/*/*.tar.gz
+tar -czvf Archaea.tar.gz Archaea/*/*.tar.gz
+```
+
+
+(6) Upload the following files to Zenodo via the web-interface as new version to https://doi.org/10.5281/zenodo.10047603
+- `dat/seq/md5sums.txt`
+- `dat/seq/Bacteria.tar.gz`
+- `dat/seq/Archaea.tar.gz`
+
+Remember to give a new version number!
