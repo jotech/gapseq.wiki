@@ -17,8 +17,8 @@ Second, run gapseq find to re-download everything:
 
 ```sh
 # the genome is irrelevant as no blasting is performed ('-x')
-gapseq find -p all -t Bacteria -n -x toy/ecoli.faa.gz > bac_update.log 2>&1
-gapseq find -p all -t Archaea -n -x toy/ecoli.faa.gz > ar_update.log 2>&1
+gapseq find -p all -t Bacteria -m all -n -x toy/ecoli.faa.gz > bac_update.log 2>&1
+gapseq find -p all -t Archaea -m all -n -x toy/ecoli.faa.gz > ar_update.log 2>&1
 ```
 
 <mark>Note:</mark> This sends thousands of queries to uniprot. Some queries fail (mostly timeouts). To fix this, rerun the 'gapseq find' commands from above until no errors are left in the log files.
