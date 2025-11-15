@@ -2,6 +2,30 @@
 
 ## Creating an update of the reference sequence database for Zenodo
 
+### Update EC numbers in relevant data files
+
+The IUBMB regularily updates EC numbers if reaction are re-classified. It is important to keep the ECs in the relevant gapseq files up-to-date
+because reference sequences on UniProt also are updated when ECs are transferred. Thus, if ECs in the gapseq database are not updated, they might not be linked correctly to their reference sequences.
+
+To update the EC numbers in gapseq's data files, run the following:
+
+```sh
+# Update sequences
+cd <gapseq_dir>
+Rscript src/update_ecs_via_IUBMB.R
+```
+
+After this EC number update, I recommend updating the sequences (see following section). The publication of the new reference sequence database on Zenodo should ideally be synchronized with running the following git dance to push the EC updates to the gapseq github repository:
+
+```sh
+git status # check what files have changes
+git add . # or select the ones that you want to commit
+git commit -m "Update of EC numbers"
+git push
+```
+
+### Update Sequences
+
 First, delete all "old" data:
 
 ```sh
