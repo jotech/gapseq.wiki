@@ -88,4 +88,9 @@ gapseq doall -b 200 -l 100 -f toy/ -A diamond toy/ecoli.faa.gz
 gapseq doall -b 200 -l 100 -f toy/ -A diamond toy/myb71.faa.gz
 gzip -f toy/ecoli.xml
 gzip -f toy/myb71.xml
+
+cd toy
+gapseq test-long
+gzip -f ecore.xml
+cd ..
 ```
