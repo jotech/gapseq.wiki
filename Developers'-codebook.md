@@ -78,3 +78,14 @@ tar -czvf Archaea.tar.gz Archaea/*/*.tar.gz
 - `dat/seq/Archaea.tar.gz`
 
 Remember to give a new version number!
+
+## Updating toy data
+
+From time to time, the toy model files in `toy/` should be updated, especially with new gapseq releases.
+
+```sh
+gapseq doall -b 200 -l 100 -f toy/ -A diamond toy/ecoli.faa.gz
+gapseq doall -b 200 -l 100 -f toy/ -A diamond toy/myb71.faa.gz
+gzip -f toy/ecoli.xml
+gzip -f toy/myb71.xml
+```
