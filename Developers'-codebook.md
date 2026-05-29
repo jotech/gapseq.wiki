@@ -94,3 +94,16 @@ gapseq test-long
 gzip -f ecore.xml
 cd ..
 ```
+
+## Updating tutorials
+The tutorials in the `docs/tutorials` directory are written as R Markdown files. These can be tested and converted to 'simple' Markdown files for the documentation simultaneously by running the following commands: 
+
+```sh
+cd docs/tutorials/
+Rscript -e 'knitr::knit("archaea.rmd")'
+Rscript -e 'knitr::knit("traceability.rmd")'
+Rscript -e 'knitr::knit("yogurt.rmd")'
+Rscript -e 'knitr::knit("pandraft.rmd")'
+```
+
+Please note that the pan-draft tutorial requires quite some time to finish (~ 2-3 hours).
