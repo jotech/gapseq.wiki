@@ -79,6 +79,20 @@ tar -czvf Archaea.tar.gz Archaea/*/*.tar.gz
 
 Remember to give a new version number!
 
+## Updating trpAB and trpB2 reference sequences
+
+```sh
+# retrieve trpA and trpB reviewed Uniprot sequences (clustered at UniRef90)
+Rscript src/trpAB_seqs.R
+
+# Reconstruct pyhlogentic tree for trpB sequences (to find trpB1 and trpB2 clusters)
+# this requires: mafft, iqtree3, seqkit (all available via apt) and clipkit (via pip)
+src/./trpB_phylo.sh tmp_trpB.fasta trpBclust 16
+
+# generate 4.2.1.20.fasta (all trpA and trpB1) and 4.2.1.122.fasta (all trpB2)
+Rscript src/trpAB_splitseqs.R
+```
+
 ## Updating toy data
 
 From time to time, the toy model files in `toy/` should be updated, especially with new gapseq releases.
